@@ -1,0 +1,46 @@
+"use server";
+
+import axiosInstance from "@/src/lib/axiosInstance";
+import { FieldValues } from "react-hook-form";
+
+export const addClaimRequest = async (
+  claimRequest: FieldValues
+): Promise<any> => {
+  try {
+    const res = await axiosInstance.post("/claim-request", claimRequest);
+
+    return res.data;
+  } catch (error: any) {
+    throw new Error(error);
+  }
+};
+
+
+interface FeedbackData {
+  id: string;
+  data:{
+    feedback:string,
+    status:string
+  }
+}
+
+export const addFeedbackToClaimRequst = async (
+  feedbackData: FeedbackData
+): Promise<any> => {
+  const res = await axiosInstance.put(`/claim-request/${feedbackData?.id}`, feedbackData?.data);
+  return res.data;
+};
+
+export const getReceivedClaimRequest = async () => {
+  try {
+    const res = await axiosInstance.get(
+      "/claim-request/received-claim-request"
+    );
+
+    return res.data;
+  } catch (error) {
+    console.error("Failed to fetch data:", error);
+    throw new Error("Failed to fetch data");
+  }
+};
+
